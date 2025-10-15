@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Welcome to Flask!</h1>
+        <p>This is a basic web page.</p>
+        <a href="About.html" class="btn">Learn More</a>
+    </section>
+    
+    <section class="welcome-message">
+        <h2>Hello My Beautiful</h2>
+        <p>We're glad you're here. This is a simple website for practice purposes.</p>
+    </section>
+
+    <section class="blog-section">
+        <h1>Blog Posts</h1>
+        
+        <form class="post-form" method="POST" action="{{ url_for('add_post') }}">
+            <input type="text" name="title" placeholder="Title" required>
+            <textarea name="content" placeholder="Content" required></textarea>
+            <button type="submit">Add Post</button>
+        </form>
+        
+        <ul class="posts-list">
+            {% for post in posts %}
+                <li class="post-item">
+                    <h3>{{ post.title }}</h3>
+                    <p>{{ post.content }}</p>
+                    <a href="{{ url_for('delete_post', post_id=post.id) }}">Delete</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}
